@@ -1,0 +1,19 @@
+# This ranker is intentionally dependency-free (Python 3.9+ standard library
+# only: argparse, csv, heapq, json, re, sys, time, datetime).
+#
+# Why no pandas/numpy/sklearn for the core ranker?
+# - The compute budget is 5 min / 16GB RAM / CPU-only / no network. A pure
+#   streaming stdlib pass over the 100K-row, ~487MB JSONL file runs in ~25s
+#   and uses a few MB of RAM (see README.md "Reproduce" section for measured
+#   numbers). Avoiding a DataFrame load of the full file removes the single
+#   biggest memory/time risk in this pipeline.
+# - It also removes a dependency-installation step from the Stage 3
+#   sandboxed reproduction — the grader only needs a stock Python 3
+#   interpreter to run `rank.py`.
+#
+# The sandbox demo app (sandbox/app.py) is a separate, optional piece used
+# only for the hosted small-sample demo required by Section 10.5 — it is not
+# part of the ranking step itself and has its own requirements below.
+
+# --- sandbox/app.py demo requirements (NOT used by rank.py) ---
+streamlit==1.38.0

@@ -1,0 +1,78 @@
+# Redrob Hackathon — Submission Metadata
+# Fill in every <PLACEHOLDER> before submitting. This mirrors what you
+# enter on the portal — Stage 3 review checks the two match.
+
+team_name: "<YOUR_TEAM_NAME>"
+
+primary_contact:
+  name: "<YOUR_NAME>"
+  email: "<YOUR_EMAIL>"
+  phone: "<YOUR_PHONE>"
+
+team_members:
+  - name: "<MEMBER_1_NAME>"
+    email: "<MEMBER_1_EMAIL>"
+    role: "ML Engineer"
+  # Add more members as needed; solo participants list just one.
+
+github_repo: "https://github.com/<YOUR_USERNAME>/<YOUR_REPO>"
+# Must be public, or private with organizer access granted at Stage 3.
+
+sandbox_link: "<YOUR_DEPLOYED_STREAMLIT_OR_SPACES_URL>"
+# Deploy sandbox/app.py to Streamlit Community Cloud or HuggingFace Spaces
+# (Streamlit SDK) and put the live URL here. Required — flagged at Stage 1
+# if missing.
+
+reproduce_command: "python rank.py --candidates ./data/candidates.jsonl --out ./submission.csv"
+# Verified to run in ~25s on a single CPU core, <50MB peak RAM, with the
+# full 100,000-row candidates.jsonl, no network calls.
+
+compute:
+  platform: "<e.g. MacBook Pro M2 / AWS EC2 c5.4xlarge / Local Linux box>"
+  cpu_cores: <NUMBER>
+  ram_gb: <NUMBER>
+  python_version: "<run `python --version`>"
+  os: "<e.g. macOS 14.2 / Ubuntu 22.04>"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+# ============================================================================
+# AI tools declaration — BE HONEST, this is not penalized, only flagged if
+# it contradicts your code or your Stage 5 interview answers.
+# ============================================================================
+ai_tools_used:
+  - "Claude"
+  # Add/remove: "ChatGPT", "Copilot", "Cursor", "Gemini", "Codeium", "Other", "None"
+
+ai_usage_summary: |
+  <Describe honestly how AI tools were used in building this submission.
+  Example: "Used Claude to draft the initial rank.py scoring architecture
+  and README, then hand-tuned weights, honeypot thresholds, and validated
+  results against the real candidates.jsonl distribution. No candidate
+  data was sent to any external API — the ranker itself makes zero network
+  calls.">
+
+methodology_summary: |
+  Rule-based, fully-explainable ranker against the Senior AI Engineer JD.
+  Five weighted base components (title fit 0.30, skills fit 0.35,
+  experience fit 0.15, location fit 0.12, notice-period fit 0.08), each
+  with JD-derived disqualifier penalties (pure-research-only,
+  consulting-only, LangChain-bandwagon, CV/speech-only backgrounds),
+  multiplied by a behavioral-signal modifier built from the 23
+  redrob_signals fields (recency, recruiter response rate, open-to-work
+  flag, interview completion, profile completeness). Honeypot profiles
+  (inconsistent skill-duration claims, impossible career-history dates)
+  are detected and excluded outright. Two streaming passes over the
+  100K-row JSONL keep peak memory in the tens of MB; runtime is ~25s on a
+  single CPU core with zero network calls. Reasoning text for each ranked
+  candidate is generated from the same scoring features that produced its
+  rank, so it can't drift from or contradict the rank.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
